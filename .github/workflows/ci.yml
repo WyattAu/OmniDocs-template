@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   quality:
-    uses: WyattAu/engineering-standards/.github/workflows/node-ci.yml@a88b4c7fb4a62616d86fb1c39130896e90642e4e
+    uses: WyattAu/engineering-standards/.github/workflows/node-ci.yml@kit-v1
     with:
       package-manager: bun
       test: true
