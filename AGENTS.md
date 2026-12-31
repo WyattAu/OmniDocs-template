@@ -16,11 +16,19 @@ Project: **OmniDocs-template** — a member of the WyattAu Omni template family.
 
 ## Stack
 
-$2
+- Node 22 + Bun toolchain (`nodejs_22` in the flake dev shell); Astro builds the docs site
+- `package.json` scripts are the source of truth for site verbs (`astro dev` / `astro build` / `astro check`)
+- Biome for lint/format (`bunx biome check .`); `scripts/*` under GNU `make` as the single entry point
 
 ## Commands
 
-$3
+- `make build` (`./scripts/build.sh` → `astro build`)
+- `make test` (`bun run test` → `scripts/smoke.sh`)
+- `make lint` / `make fmt` (`scripts/lint.sh` / `scripts/fmt.sh`)
+- `make fmt-check` (`bunx biome check .`)
+- `make typecheck` (`./scripts/typecheck.sh` → `astro check`)
+- `make contract` (`./scripts/check-contract.sh`)
+- - CI gate: `make ci` = `contract fmt-check lint typecheck build`
 
 - `make bench` (perf budget vs committed baseline) / `make bench-update`
 
